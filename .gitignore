@@ -9,7 +9,8 @@ venv/
 .env.*
 .streamlit/secrets.toml
 
-# OS & editor junk
+# OS & editor junk & local homework notebooks
 .DS_Store
 Thumbs.db
 .ipynb_checkpoints/
+*.ipynb
