@@ -1,0 +1,83 @@
+{
+  "random_state": 42,
+  "n_samples": 30000,
+  "train_size": 24000,
+  "test_size": 6000,
+  "churn_rate": 0.2017,
+  "metrics": {
+    "accuracy": 0.7998,
+    "roc_auc": 0.8636,
+    "precision_churn": 0.5024,
+    "recall_churn": 0.7653,
+    "f1_churn": 0.6066
+  },
+  "confusion_matrix": [
+    [
+      3873,
+      917
+    ],
+    [
+      284,
+      926
+    ]
+  ],
+  "feature_cols": [
+    "vip_tier_code",
+    "tenure_months",
+    "days_since_last_order",
+    "orders_last_90d",
+    "avg_order_value",
+    "total_ltv",
+    "support_tickets_90d",
+    "app_login_days_30d",
+    "cart_abandon_rate",
+    "coupon_used_ratio"
+  ],
+  "feature_labels_zh": {
+    "vip_tier_code": "會員等級",
+    "tenure_months": "入會月數",
+    "days_since_last_order": "距離上次下單天數",
+    "orders_last_90d": "近 90 天訂單數",
+    "avg_order_value": "平均客單價",
+    "total_ltv": "累積消費總額 (LTV)",
+    "support_tickets_90d": "近 90 天客服客訴次數",
+    "app_login_days_30d": "近 30 天 App 登入天數",
+    "cart_abandon_rate": "購物車放棄率",
+    "coupon_used_ratio": "優惠券使用比例"
+  },
+  "feature_importances": {
+    "vip_tier_code": 0.0123,
+    "tenure_months": 0.0289,
+    "days_since_last_order": 0.4519,
+    "orders_last_90d": 0.1476,
+    "avg_order_value": 0.0447,
+    "total_ltv": 0.0597,
+    "support_tickets_90d": 0.0586,
+    "app_login_days_30d": 0.1091,
+    "cart_abandon_rate": 0.0513,
+    "coupon_used_ratio": 0.0358
+  },
+  "sample_batch_ids": [
+    "CUST_08214",
+    "CUST_29102",
+    "CUST_12285",
+    "CUST_24770",
+    "CUST_07884",
+    "CUST_27658",
+    "CUST_13770",
+    "CUST_14522",
+    "CUST_24609",
+    "CUST_13230",
+    "CUST_17255",
+    "CUST_03141",
+    "CUST_23323",
+    "CUST_16458",
+    "CUST_23193"
+  ],
+  "tier_distribution": {
+    "Bronze": 13442,
+    "Silver": 9029,
+    "Gold": 5144,
+    "Platinum": 2385
+  }
+}
