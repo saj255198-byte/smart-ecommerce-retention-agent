@@ -56,6 +56,17 @@ Smart E-Commerce Retention Agent (ML × Agentic AI)/
 └── README.md                           # 專案說明文件
 ```
 
+### 📚 技術與規格文件列表
+
+| 文件名稱 | 內容說明 | 檔案連結 |
+| :--- | :--- | :--- |
+| **需求規格書（PRD）** | 商業痛點、雙軌角色、FR/NFR 規格與 Gherkin BDD 可執行驗收標準（`AC-01`～`AC-06`） | [docs/01_PRD_需求規格書.md](docs/01_PRD_需求規格書.md) |
+| **技術規格書（Tech Spec）** | 模組分工、30,000 筆資料 Schema、Random Forest 實測指標、工具契約與資安防呆設計 | [docs/02_TECH_SPEC_技術規格書.md](docs/02_TECH_SPEC_技術規格書.md) |
+| **系統架構圖（Mermaid）** | 系統分層架構圖、ReAct 與 4 防呆護欄時序圖、單屏狀態機（GitHub 原生渲染） | [docs/03_ARCHITECTURE_系統架構圖.md](docs/03_ARCHITECTURE_系統架構圖.md) |
+| **QA 驗證報告** | `pytest` 自動化驗收測試執行摘要與各項目驗證結果（7 / 7 PASSED） | [docs/04_QA_TEST_REPORT_驗證報告.md](docs/04_QA_TEST_REPORT_驗證報告.md) |
+| **自動化驗收測試套件** | 對應 `AC-01`～`AC-06` 的可執行 `pytest` 單元、護欄與 `AppTest` 端對端測試 | [tests/test_retention_system.py](tests/test_retention_system.py) |
+| **單頁專案簡報** | 16:9 簡報式 HTML，彙整痛點、技術與呈現形式（支援瀏覽器全螢幕與列印 PDF） | [presentation_one_pager.html](presentation_one_pager.html) |
+
 ### 自動化驗收測試（Executable Specifications）
 ```bash
 python3 -m pytest -v
