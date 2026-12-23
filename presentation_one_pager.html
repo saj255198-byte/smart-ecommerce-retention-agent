@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一頁簡報｜電商客戶流失預警與挽留 AI Agent</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    :root {
+      --bg: #0a0a0f;
+      --card: #11131c;
+      --border: #2a2f42;
+      --yellow: #ffff00;
+      --cyan: #00ccff;
+      --green: #3dff3d;
+      --orange: #ff7a18;
+      --red: #ff4d4d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans TC', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .slide {
+      width: 1280px;
+      min-height: 720px;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(0, 204, 255, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(61, 255, 61, 0.07), transparent 36%),
+        #0b0d14;
+      border: 2px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 30px 36px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .title-group h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--yellow);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .title-group p {
+      font-size: 0.98rem;
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 204, 255, 0.08);
+    }
+
+    .badge.green {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(61, 255, 61, 0.08);
+    }
+
+    /* 3 Main Pillars */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .card.pain { border-top: 4px solid var(--red); }
+    .card.tech { border-top: 4px solid var(--cyan); }
+    .card.ux   { border-top: 4px solid var(--green); }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card.pain .card-title { color: var(--red); }
+    .card.tech .card-title { color: var(--cyan); }
+    .card.ux   .card-title { color: var(--green); }
+
+    .item {
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 3px solid var(--border);
+      padding: 9px 11px;
+    }
+
+    .card.pain .item { border-left-color: var(--red); }
+    .card.tech .item { border-left-color: var(--cyan); }
+    .card.ux   .item { border-left-color: var(--green); }
+
+    .item-head {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .item-body {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .highlight {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* Footer Architecture & Metrics Strip */
+    .footer-strip {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+      border-top: 2px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .arch-box {
+      background: #07090e;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .arch-label {
+      font-size: 0.78rem;
+      color: var(--yellow);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .flow-step {
+      background: #141824;
+      border: 1px solid #333b52;
+      padding: 6px 10px;
+      text-align: center;
+      flex: 1;
+      color: #e5e7eb;
+    }
+
+    .flow-arrow {
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    .kpi-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi {
+      background: #07090e;
+      border: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .kpi-key {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    @media print {
+      body { background: #0a0a0f; padding: 0; }
+      .slide { box-shadow: none; width: 100%; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <!-- 標題列 -->
+    <header class="header">
+      <div class="title-group">
+        <h1>🛡️ 電商客戶流失預警與挽留 AI Agent（Smart E-Commerce Retention Agent）</h1>
+        <p>用機器學習提早抓出快流失的客人，再請智慧代理評估最省錢且合規的挽留方案（ML × Agentic AI 專題）</p>
+      </div>
+      <div class="badges">
+        <span class="badge">Random Forest (30K)</span>
+        <span class="badge">ReAct Agent + Gemini API</span>
+        <span class="badge green">Zero-Cost Fallback</span>
+        <span class="badge green">Streamlit Cloud Live</span>
+      </div>
+    </header>
+
+    <!-- 三大核心區塊 -->
+    <section class="grid-3">
+      <!-- 1. 解決什麼痛點 -->
+      <article class="card pain">
+        <div class="card-title">🎯 1. 解決了什麼痛點？</div>
+        <div class="item">
+          <div class="item-head">痛點一｜人工看不完上萬筆客戶資料</div>
+          <div class="item-body">電商會員數龐大，營運團隊難以及時察覺「久未下單、多次棄購、客訴累積」的沉默流失警訊，往往等客人跑了才發現。</div>
+        </div>
+        <div class="item">
+          <div class="item-head">痛點二｜全站撒網發券，毛利被吃光</div>
+          <div class="item-body">對本來就會回購的安全客發折價券只是浪費預算；對低客單客送高額券更會造成「留住人卻賠錢」的<span class="highlight">過度補貼陷阱</span>。</div>
+        </div>
+        <div class="item">
+          <div class="item-head">痛點三｜純預測模型缺乏決策與防呆</div>
+          <div class="item-body">傳統 ML 只給流失機率，無法自動決定預算上限、專人致歉條件，若直接讓 LLM 發券又容易發生幻覺或超額發券風險。</div>
+        </div>
+      </article>
+
+      <!-- 2. 使用的技術 -->
+      <article class="card tech">
+        <div class="card-title">⚙️ 2. 使用的核心技術</div>
+        <div class="item">
+          <div class="item-head">ML 風險雷達｜Random Forest 預訓練模型</div>
+          <div class="item-body">以 30,000 筆合成電商資料（<span class="highlight">train_model.py</span>）離線訓練並以 <span class="highlight">joblib</span> 序列化，不平衡權重調整後達 <span class="highlight">ROC-AUC 0.86</span>、流失召回率 76.5%。</div>
+        </div>
+        <div class="item">
+          <div class="item-head">Agentic AI｜ReAct 4 工具迴圈＋雙模式</div>
+          <div class="item-body">整合 <span class="highlight">google-genai</span> Function Calling 串接「預測 → 查 CRM → 核對政策 → 執行寫入」4 工具，並內建<span class="highlight">零成本離線 Mock 與 429 優雅降級</span>。</div>
+        </div>
+        <div class="item">
+          <div class="item-head">4 道企業級防呆護欄（Guardrails）</div>
+          <div class="item-body">① 工具白名單與容錯 ② 合法動作代碼驗證（防自由字串偏移） ③ 預算上限硬鎖 ④ 依 <span class="highlight">customer_id</span> 精準對帳。</div>
+        </div>
+      </article>
+
+      <!-- 3. 表現的形式 -->
+      <article class="card ux">
+        <div class="card-title">🎮 3. 創新的表現形式</div>
+        <div class="item">
+          <div class="item-head">16-bit 像素 RPG 雙軌互動網頁（Streamlit）</div>
+          <div class="item-body">介面採<span class="highlight">商業體驗 vs. 技術說明雙軌分離</span>，一般使用者完全不見生硬程式碼，以高對比像素 HUD 即時追蹤 HP 信任值與公司淨利。</div>
+        </div>
+        <div class="item">
+          <div class="item-head">Tab 1｜AI 工程師 5 週考核 × 機會成本</div>
+          <div class="item-body">玩家自調 ML 警報門檻與排序，從 500～2,000 筆真資料中「4 選 1」搶救客戶並同步結算被放棄者的機會成本；賺錢達標解鎖隱藏 BOSS 升職關！</div>
+        </div>
+        <div class="item">
+          <div class="item-head">Tab 2 & 3｜致勝攻略 × 防呆驗證沙盒</div>
+          <div class="item-body">Tab 2 展示 15 位代表客自動巡檢 ROI；Tab 3 提供模型混淆矩陣、4 道防呆護欄即時攻擊測試與 ReAct 步驟白話軌跡。</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 底部流程與關鍵指標 -->
+    <footer class="footer-strip">
+      <div class="arch-box">
+        <div class="arch-label">⚡ 系統決策閉環（ML 篩名單 × Agent 查規則 × 人類拍板機會成本）</div>
+        <div class="flow">
+          <div class="flow-step">① ML 掃描大數據<br><small style="color:#9ca3af;">設定門檻與排序</small></div>
+          <span class="flow-arrow">➜</span>
+          <div class="flow-step">② 4 選 1 鎖定對象<br><small style="color:#9ca3af;">評估機會成本</small></div>
+          <span class="flow-arrow">➜</span>
+          <div class="flow-step">③ AI Agent 診斷<br><small style="color:#9ca3af;">4 工具＋防呆護欄</small></div>
+          <span class="flow-arrow">➜</span>
+          <div class="flow-step">④ 機率動態結算<br><small style="color:#9ca3af;">淨利＋HP 考核</small></div>
+        </div>
+      </div>
+
+      <div class="kpi-box">
+        <div class="kpi">
+          <div class="kpi-val">0.8636</div>
+          <div class="kpi-key">Random Forest ROC-AUC</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">4 道護欄</div>
+          <div class="kpi-key">白名單 / 代碼 / 預算 / 對帳</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">0 元啟動</div>
+          <div class="kpi-key">免 Key 可玩・遇 429 自動降級</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

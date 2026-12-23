@@ -1,6 +1,6 @@
 # 🤖 電商客戶流失預警與挽留 AI Agent（Smart E-Commerce Retention Agent）
 
-> **ML × Agentic AI 雲端展示作品集｜3 步驟 ML 預警 × ReAct Agent 決策輔助 × 5 關＋隱藏升職關 × 4 項企業級防呆護欄**
+> **ML × Agentic AI 智慧電商留存系統｜3 步驟 ML 預警 × ReAct Agent 決策輔助 × 機會成本動態模擬 × 4 項企業級防呆護欄**
 
 ---
 
@@ -10,9 +10,9 @@
 1. **傳統行銷撒網式發券**：對本來就會回購的低風險客戶發折價券，白白侵蝕毛利；對真正快流失的高價值客訴 VIP 卻反應太慢。
 2. **純 ML 模型只做到「預測」，未串接「決策與合規執行」**：算出流失機率後，該給多少預算、要不要派主管致電致歉、如何防止 AI 亂開超額折價券，都需要完整的 **Agentic AI 工具層與企業級防呆護欄（Guardrails）**。
 
-本專案將單一教學 Notebook 重構升級為**模組化、可即時體驗的 Streamlit 雙軌產品**：
-- **對一般使用者／商業主管（Tab 1 & Tab 2）**：完全隱藏生硬的程式術語、英文代碼與統計名詞，改以**白話中文＋遊戲化模擬體驗**呈現「AI 輔助商業決策」的真實取捨。
-- **對工程師／面試官（Tab 3）**：獨立提供技術架構專區，展示 **Random Forest 預訓練管線、ReAct 推理軌跡、4 項企業級防呆護欄即時互動測試沙盒**，以及 30,000 筆合成數據設計。
+本專案將傳統的「客戶流失預測模型」升級為**模組化、可即時互動的 Streamlit 雙軌產品**：
+- **商業體驗視角（Tab 1 & Tab 2）**：隱藏生硬的程式術語與英文代碼，透過 **16-bit 遊戲化商業模擬與玩家致勝攻略**，直覺呈現「AI 輔助決策」與「預算機會成本」的真實權衡。
+- **系統技術視角（Tab 3）**：獨立提供技術架構與安全防呆說明，展示 **Random Forest 預訓練管線、ReAct 推理軌跡、4 項企業級防呆護欄即時測試沙盒**，以及 30,000 筆合成數據設計。
 
 ---
 
@@ -33,19 +33,32 @@
 
 ---
 
-## 🏗️ 系統架構與檔案結構
+## 🏗️ 系統架構與文件導覽
 
 ```text
 Smart E-Commerce Retention Agent (ML × Agentic AI)/
-├── train_model.py              # 離線資料生成 (30,000 筆) 與 Random Forest 模型訓練腳本
-├── agent_core.py               # 4 大工具函式、4 項企業級防呆護欄、ReAct Agent、優雅降級與遊戲模擬引擎
-├── app.py                      # Streamlit 雙軌分離網頁應用（Tab 1 遊戲化 / Tab 2 ROI / Tab 3 技術專區）
-├── ecommerce_churn_30k.csv     # 30,000 筆合成電商大數據（由 train_model.py 生成）
+├── app.py                              # Streamlit 雙軌互動網頁應用
+├── agent_core.py                       # 4 工具、4 防呆護欄、ReAct Agent、動態考核與機會成本引擎
+├── train_model.py                      # 30,000 筆資料生成與 Random Forest 離線訓練腳本
+├── ecommerce_churn_30k.csv             # 30,000 筆合成電商大數據
 ├── models/
-│   ├── rf_churn_model.joblib   # 預訓練 Random Forest 模型（開網頁直接載入，絕不重複訓練）
-│   └── model_metadata.json     # 模型績效指標、混淆矩陣、特徵重要性與 15 位代表性巡檢名單
-├── requirements.txt            # Python 相依套件清單
-└── README.md                   # 專案說明文件
+│   ├── rf_churn_model.joblib           # 預訓練 Random Forest 模型
+│   └── model_metadata.json             # 模型評估指標與特徵重要性
+├── docs/                               # 📚 完整工程規格與架構文件
+│   ├── 01_PRD_需求規格書.md            # 商業痛點、功能需求與 BDD 可執行驗收標準 (AC-01~06)
+│   ├── 02_TECH_SPEC_技術規格書.md      # 模組職責、資料 Schema、工具契約與資安防呆設計
+│   ├── 03_ARCHITECTURE_系統架構圖.md   # Mermaid 系統分層圖、ReAct 時序圖與狀態機
+│   └── 04_QA_TEST_REPORT_驗證報告.md   # 自動化驗收測試報告（7/7 PASSED）
+├── tests/
+│   └── test_retention_system.py        # pytest 可執行驗收測試套件
+├── presentation_one_pager.html         # 單頁 16:9 簡報展示檔
+├── requirements.txt                    # Python 相依套件清單
+└── README.md                           # 專案說明文件
+```
+
+### 自動化驗收測試（Executable Specifications）
+```bash
+python3 -m pytest -v
 ```
 
 ### 4 項企業級防呆護欄（實作於 `agent_core.py`，可於 Tab 3 即時互動測試）
